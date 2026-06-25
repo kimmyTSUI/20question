@@ -26,9 +26,12 @@ MAS_RESULT_PATH = RESULTS_DIR / "masResult.jsonl"
 RUN_CONFIG_PATH = RESULTS_DIR / "run_config.json"
 
 # Game rules
-MAX_TURNS = 40
-FULL_SCORE_TURN_LIMIT = 20
-GUESS_CONFIDENCE_THRESHOLD = 0.5
+MAX_TURNS = int(os.getenv("MAX_TURNS", "20"))
+FULL_SCORE_TURN_LIMIT = MAX_TURNS
+QUESTION_SIMILARITY_THRESHOLD = float(
+    os.getenv("QUESTION_SIMILARITY_THRESHOLD", "0.85")
+)
+RANDOM_SEED = int(os.getenv("RANDOM_SEED", "42"))
 
 # MAS debate
 NUM_MAS_AGENTS = 3
@@ -139,8 +142,9 @@ def get_game_config() -> dict:
     """Snapshot of game rules written into result logs."""
     return {
         "max_turns": MAX_TURNS,
-        "full_score_turns": FULL_SCORE_TURN_LIMIT,
-        "guess_threshold": GUESS_CONFIDENCE_THRESHOLD,
+        "max_debate_rounds": MAX_DEBATE_ROUNDS,
+        "question_similarity_threshold": QUESTION_SIMILARITY_THRESHOLD,
+        "random_seed": RANDOM_SEED,
     }
 
 

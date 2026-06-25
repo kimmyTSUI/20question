@@ -1,4 +1,4 @@
-"""Single-agent 20 Questions player (one proposal per turn, no self-loop)."""
+"""Single-agent 20 Questions player."""
 
 from __future__ import annotations
 
@@ -9,19 +9,17 @@ import config
 from agents.judge import Judge
 from agents.deepseek_client import create_llm_client
 from agents.llm_client import LLMClient
-from prompts.singlePrompt_person import single_system_prompt, single_user_prompt
-from utils.guess_rules import merge_aliases_within_distribution, question_for_low_confidence_guess
+from prompts.singlePrompt_person import (
+    single_system_prompt,
+    single_user_prompt,
+)
+from utils.guess_rules import top1_candidate
 from utils.history import GameHistory
 from utils.parser import ParseError, parse_agent_proposal
 
 
 class SingleAgent:
-    """
-    Internal output each turn: top5, top1, action (type + content).
-    External output to Judge: final action only.
-
-    Each turn uses a single initial proposal (no internal self-refinement loop).
-    """
+    """Single-player loop with optional forced GUESS on the final turn."""
 
     def __init__(
         self,
@@ -39,45 +37,60 @@ class SingleAgent:
             top_p=config.JUDGE_TOP_P,
         )
 
-    def _build_state(self, parsed: dict[str, Any]) -> dict[str, Any]:
-        merged_top5 = merge_aliases_within_distribution(parsed["top5_candidates"])
-        top1 = merged_top5[0] if merged_top5 else parsed["top1"]
-        proposal = dict(parsed["proposal"])
-        if (
-            proposal["type"] == "GUESS"
-            and top1["probability"] < config.GUESS_CONFIDENCE_THRESHOLD
-        ):
-            proposal = {
-                "type": "QUESTION",
-                "content": question_for_low_confidence_guess(top1),
+    @staticmethod
+    def _force_final_guess_if_needed(
+        parsed: dict[str, Any],
+        *,
+        turn: int,
+        is_final_turn: bool,
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        parsed = dict(parsed)
+        final_action = dict(parsed.get("proposal", {}))
+        top5 = list(parsed.get("top5_candidates", []))
+        forced_info: dict[str, Any] = {}
+        if is_final_turn and final_action.get("type") == "QUESTION":
+            forced_candidate = top1_candidate(parsed)
+            final_action = {
+                "type": "GUESS",
+                "content": forced_candidate,
             }
-        return {
-            "top5_candidates": merged_top5,
-            "top1": top1,
-            "proposal": proposal,
-        }
+            forced_info = {
+                "forced_guess_from_top1": True,
+                "original_action": parsed.get("proposal", {}),
+                "forced_action": final_action,
+            }
+            parsed["proposal"] = final_action
+        return parsed, forced_info
 
     def propose(
         self,
         history: GameHistory,
         *,
         sample_id: str,
-    ) -> tuple[dict[str, Any], dict[str, Any]]:
-        """Return (internal_outputs, final_action) for one turn."""
+        turn: int,
+    ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         del sample_id  # reserved for future tracing hooks
-        user_prompt = single_user_prompt.format(history_text=history.format_history_text())
+        user_prompt = single_user_prompt.format(
+            history_text=history.format_history_text(),
+            turn=turn,
+            max_turns=config.MAX_TURNS,
+        )
         raw = self.llm_client.chat(
             system_prompt=single_system_prompt.strip(),
             user_prompt=user_prompt.strip(),
         )
         try:
             parsed = parse_agent_proposal(raw)
-            current = self._build_state(parsed)
+            parsed, forced_info = self._force_final_guess_if_needed(
+                parsed,
+                turn=turn,
+                is_final_turn=turn == config.MAX_TURNS,
+            )
+            return {
+                "top5_candidates": parsed["top5_candidates"],
+            }, dict(parsed["proposal"]), forced_info
         except ParseError as exc:
             raise RuntimeError(f"Single agent returned unparseable JSON: {exc}") from exc
-
-        internal_outputs = {"top5_candidates": current["top5_candidates"]}
-        return internal_outputs, dict(current["proposal"])
 
     def play(
         self,
@@ -86,7 +99,7 @@ class SingleAgent:
         *,
         on_turn_complete: Callable[[int, dict[str, Any], dict[str, Any]], None] | None = None,
     ) -> dict[str, Any]:
-        """Run one sample; stops early on correct guess (MAX_TURNS is only a cap)."""
+        """Run one sample; allows wrong guesses before final turn."""
         judge = Judge(hidden_entity=hidden_entity, llm_client=self.judge_llm_client)
         history = GameHistory()
         turn_logs: list[dict[str, Any]] = []
@@ -96,50 +109,46 @@ class SingleAgent:
         final_answer: str | None = None
 
         for turn in range(1, config.MAX_TURNS + 1):
-            internal_outputs, final_action = self.propose(history, sample_id=sample_id)
-            action_type = final_action["type"]
+            internal_outputs, final_action, forced_info = self.propose(
+                history,
+                sample_id=sample_id,
+                turn=turn,
+            )
+            action_type = str(final_action["type"]).strip().upper()
             content = final_action["content"]
 
-            if action_type == "QUESTION" and history.has_asked(content):
-                # Model repeated a question; still send to judge for traceability.
-                pass
-
-            judge_response: dict[str, Any]
             if action_type == "GUESS":
                 judge_response = judge.check_guess(content)
                 history.add_turn("GUESS", content, judge_response)
-                turn_log = {
-                    "turn": turn,
-                    "internal_outputs": internal_outputs,
-                    "final_action": final_action,
-                    "judge_response": judge_response,
-                }
-                turn_logs.append(turn_log)
-                if on_turn_complete:
-                    on_turn_complete(turn, final_action, judge_response)
+            else:
+                judge_response = judge.answer_question(content)
+                history.add_turn("QUESTION", content, judge_response)
 
-                if judge_response["correct"]:
+            turn_log = {
+                "turn": turn,
+                "internal_outputs": {
+                    "top5_candidates": internal_outputs["top5_candidates"],
+                },
+                "final_action": final_action,
+                "judge_response": judge_response,
+            }
+            if forced_info:
+                turn_log["forced_guess"] = forced_info
+            turn_logs.append(turn_log)
+            if on_turn_complete:
+                on_turn_complete(turn, final_action, judge_response)
+
+            if action_type == "GUESS":
+                if judge_response.get("correct"):
                     success = True
                     stopped_reason = "correct_guess"
                     final_answer = config.normalize_entity_name(content)
                     break
-
                 wrong_guess_count += 1
-                continue
-
-            if action_type == "QUESTION":
-                judge_response = judge.answer_question(content)
-                history.add_turn("QUESTION", content, judge_response)
-                turn_log = {
-                    "turn": turn,
-                    "internal_outputs": internal_outputs,
-                    "final_action": final_action,
-                    "judge_response": judge_response,
-                }
-                turn_logs.append(turn_log)
-                if on_turn_complete:
-                    on_turn_complete(turn, final_action, judge_response)
-                continue
+                if turn == config.MAX_TURNS:
+                    stopped_reason = "final_guess_incorrect"
+                    final_answer = config.normalize_entity_name(content)
+                    break
 
         return {
             "sample_id": sample_id,
