@@ -1,0 +1,910 @@
+{
+  "meta": {
+    "seed": 42,
+    "total": 150,
+    "composition": "random 150 from person.json (500 total)",
+    "source": "person.json"
+  },
+  "samples": [
+    {
+      "id": "person_dev_0000",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Aishwarya Rai"
+    },
+    {
+      "id": "person_dev_0001",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Kofi Annan"
+    },
+    {
+      "id": "person_dev_0005",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Michelangelo"
+    },
+    {
+      "id": "person_dev_0009",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Amy Schumer"
+    },
+    {
+      "id": "person_dev_0016",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Tom Cruise"
+    },
+    {
+      "id": "person_dev_0023",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Rachel McAdams"
+    },
+    {
+      "id": "person_dev_0024",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Subhas Chandra Bose"
+    },
+    {
+      "id": "person_dev_0028",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Cate Blanchett"
+    },
+    {
+      "id": "person_dev_0032",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Maria Sharapova"
+    },
+    {
+      "id": "person_dev_0033",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Hideo Kojima"
+    },
+    {
+      "id": "person_dev_0035",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Dwight D. Eisenhower"
+    },
+    {
+      "id": "person_dev_0036",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Trevor Manuel"
+    },
+    {
+      "id": "person_dev_0040",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Geoffrey Rush"
+    },
+    {
+      "id": "person_dev_0046",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Carmen Miranda"
+    },
+    {
+      "id": "person_dev_0051",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Adriano Celentano"
+    },
+    {
+      "id": "person_dev_0054",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Alexander the Great"
+    },
+    {
+      "id": "person_dev_0056",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Jennifer Lopez"
+    },
+    {
+      "id": "person_dev_0057",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Tarsila do Amaral"
+    },
+    {
+      "id": "person_dev_0058",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Usain Bolt"
+    },
+    {
+      "id": "person_dev_0070",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Enrico Fermi"
+    },
+    {
+      "id": "person_dev_0071",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "David Bowie"
+    },
+    {
+      "id": "person_dev_0073",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Tom Hardy"
+    },
+    {
+      "id": "person_dev_0078",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Ernest Hemingway"
+    },
+    {
+      "id": "person_dev_0080",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Shahid Kapoor"
+    },
+    {
+      "id": "person_dev_0081",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Alexander Graham Bell"
+    },
+    {
+      "id": "person_dev_0082",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Kim Kardashian"
+    },
+    {
+      "id": "person_dev_0083",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Max Planck"
+    },
+    {
+      "id": "person_dev_0087",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Francisco Franco"
+    },
+    {
+      "id": "person_dev_0091",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Emma Stone"
+    },
+    {
+      "id": "person_dev_0098",
+      "category": "person",
+      "split": "dev",
+      "hidden_entity": "Sergey Brin"
+    },
+    {
+      "id": "person_test_0001",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "J.K. Rowling"
+    },
+    {
+      "id": "person_test_0007",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Charles Dickens"
+    },
+    {
+      "id": "person_test_0008",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Reese Witherspoon"
+    },
+    {
+      "id": "person_test_0012",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Catherine Deneuve"
+    },
+    {
+      "id": "person_test_0016",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Coco Chanel"
+    },
+    {
+      "id": "person_test_0017",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Aishwarya Rai Bachchan"
+    },
+    {
+      "id": "person_test_0019",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Rosa Parks"
+    },
+    {
+      "id": "person_test_0025",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Brie Larson"
+    },
+    {
+      "id": "person_test_0026",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Douglas MacArthur"
+    },
+    {
+      "id": "person_test_0028",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Ang Lee"
+    },
+    {
+      "id": "person_test_0034",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Serena Williams"
+    },
+    {
+      "id": "person_test_0035",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Quentin Tarantino"
+    },
+    {
+      "id": "person_test_0036",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Hugh Laurie"
+    },
+    {
+      "id": "person_test_0037",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Ravi Shankar"
+    },
+    {
+      "id": "person_test_0038",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Patrick White"
+    },
+    {
+      "id": "person_test_0042",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Kajol"
+    },
+    {
+      "id": "person_test_0048",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Admiral Nelson"
+    },
+    {
+      "id": "person_test_0050",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Queen Victoria"
+    },
+    {
+      "id": "person_test_0052",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Michelle Pfeiffer"
+    },
+    {
+      "id": "person_test_0061",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Meryl Streep"
+    },
+    {
+      "id": "person_test_0065",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Jimmy Fallon"
+    },
+    {
+      "id": "person_test_0066",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Kevin Hart"
+    },
+    {
+      "id": "person_test_0074",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Shania Twain"
+    },
+    {
+      "id": "person_test_0081",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Tina Turner"
+    },
+    {
+      "id": "person_test_0085",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Bob Marley"
+    },
+    {
+      "id": "person_test_0086",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Gal Gadot"
+    },
+    {
+      "id": "person_test_0089",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Michael Fassbender"
+    },
+    {
+      "id": "person_test_0091",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Lady Gaga"
+    },
+    {
+      "id": "person_test_0094",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Lewis Hamilton"
+    },
+    {
+      "id": "person_test_0095",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Porfirio Díaz"
+    },
+    {
+      "id": "person_test_0097",
+      "category": "person",
+      "split": "test",
+      "hidden_entity": "Mo Yan | Yan Mo"
+    },
+    {
+      "id": "person_train_0002",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Elizabeth Taylor"
+    },
+    {
+      "id": "person_train_0004",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Carl Sagan"
+    },
+    {
+      "id": "person_train_0005",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Helen Keller"
+    },
+    {
+      "id": "person_train_0016",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Paul Hogan"
+    },
+    {
+      "id": "person_train_0019",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Queen Elizabeth I"
+    },
+    {
+      "id": "person_train_0022",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Ghandi"
+    },
+    {
+      "id": "person_train_0032",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Anton Chekhov"
+    },
+    {
+      "id": "person_train_0034",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "George Washington"
+    },
+    {
+      "id": "person_train_0036",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Greta Thunberg"
+    },
+    {
+      "id": "person_train_0039",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Roberto Benigni"
+    },
+    {
+      "id": "person_train_0050",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Tchaikovsky"
+    },
+    {
+      "id": "person_train_0052",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Charles Chaplin"
+    },
+    {
+      "id": "person_train_0055",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Neil Armstrong"
+    },
+    {
+      "id": "person_train_0056",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Bruce Lee"
+    },
+    {
+      "id": "person_train_0059",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Zendaya"
+    },
+    {
+      "id": "person_train_0060",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Isaac Newton"
+    },
+    {
+      "id": "person_train_0070",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Javier Bardem"
+    },
+    {
+      "id": "person_train_0071",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Richard Nixon"
+    },
+    {
+      "id": "person_train_0073",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Isabella Rodriguez"
+    },
+    {
+      "id": "person_train_0074",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Deepika Padukone"
+    },
+    {
+      "id": "person_train_0075",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Nikola Tesla"
+    },
+    {
+      "id": "person_train_0076",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Marie Curie"
+    },
+    {
+      "id": "person_train_0083",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "John Legend"
+    },
+    {
+      "id": "person_train_0085",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Tina Fey"
+    },
+    {
+      "id": "person_train_0087",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Sojourner Truth"
+    },
+    {
+      "id": "person_train_0090",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Shinya Yamanaka"
+    },
+    {
+      "id": "person_train_0095",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Pablo Neruda"
+    },
+    {
+      "id": "person_train_0098",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "George Soros"
+    },
+    {
+      "id": "person_train_0099",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Naomi Osaka"
+    },
+    {
+      "id": "person_train_0105",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Audrey Tautou"
+    },
+    {
+      "id": "person_train_0106",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Virginia Woolf"
+    },
+    {
+      "id": "person_train_0111",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Shakira"
+    },
+    {
+      "id": "person_train_0116",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Tiger Woods"
+    },
+    {
+      "id": "person_train_0120",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Sandra Oh"
+    },
+    {
+      "id": "person_train_0121",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Sir Isaac Newton"
+    },
+    {
+      "id": "person_train_0125",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Haruki Murakami"
+    },
+    {
+      "id": "person_train_0127",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Jane Austen"
+    },
+    {
+      "id": "person_train_0128",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Isambard Kingdom Brunel"
+    },
+    {
+      "id": "person_train_0129",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Alexander Hamilton"
+    },
+    {
+      "id": "person_train_0131",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Benito Mussolini"
+    },
+    {
+      "id": "person_train_0135",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Alessandro Volta"
+    },
+    {
+      "id": "person_train_0138",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Nicole Kidman"
+    },
+    {
+      "id": "person_train_0143",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Alexander Pushkin"
+    },
+    {
+      "id": "person_train_0148",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Thierry Henry"
+    },
+    {
+      "id": "person_train_0149",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Nelson Mandela"
+    },
+    {
+      "id": "person_train_0150",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Toshiro Mifune"
+    },
+    {
+      "id": "person_train_0152",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Leonard Cohen"
+    },
+    {
+      "id": "person_train_0159",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Sun Tzu"
+    },
+    {
+      "id": "person_train_0160",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Hannibal Barca"
+    },
+    {
+      "id": "person_train_0167",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Rihanna"
+    },
+    {
+      "id": "person_train_0168",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Halle Berry"
+    },
+    {
+      "id": "person_train_0169",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Charles Darwin"
+    },
+    {
+      "id": "person_train_0172",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Rinko Kikuchi"
+    },
+    {
+      "id": "person_train_0173",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Hideaki Anno"
+    },
+    {
+      "id": "person_train_0179",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Leonardo da Vinci"
+    },
+    {
+      "id": "person_train_0181",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Celine Dion"
+    },
+    {
+      "id": "person_train_0182",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Jennifer Aniston"
+    },
+    {
+      "id": "person_train_0186",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Edouard Manet"
+    },
+    {
+      "id": "person_train_0193",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Hellen Keller"
+    },
+    {
+      "id": "person_train_0195",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Ella Fitzgerald"
+    },
+    {
+      "id": "person_train_0197",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Alan Paton"
+    },
+    {
+      "id": "person_train_0199",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Michelle Obama"
+    },
+    {
+      "id": "person_train_0202",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Emily Dickinson"
+    },
+    {
+      "id": "person_train_0205",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Antonio Banderas"
+    },
+    {
+      "id": "person_train_0212",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Jennifer Lawrence"
+    },
+    {
+      "id": "person_train_0217",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Lao Tzu"
+    },
+    {
+      "id": "person_train_0220",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Dwayne \"The Rock\" Johnson | Dwayne Johnson"
+    },
+    {
+      "id": "person_train_0224",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Albert Einstein"
+    },
+    {
+      "id": "person_train_0227",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "John Howard"
+    },
+    {
+      "id": "person_train_0231",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Heath Ledger"
+    },
+    {
+      "id": "person_train_0234",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Selena Gomez"
+    },
+    {
+      "id": "person_train_0237",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Yul Brynner"
+    },
+    {
+      "id": "person_train_0238",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Erwin Rommel"
+    },
+    {
+      "id": "person_train_0241",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Emiliano Zapata"
+    },
+    {
+      "id": "person_train_0243",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Umberto Eco"
+    },
+    {
+      "id": "person_train_0244",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Fernando Alonso"
+    },
+    {
+      "id": "person_train_0249",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Justin Bieber"
+    },
+    {
+      "id": "person_train_0252",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "George Washington Carver"
+    },
+    {
+      "id": "person_train_0253",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Lev Landau"
+    },
+    {
+      "id": "person_train_0262",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Boris Becker"
+    },
+    {
+      "id": "person_train_0265",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Martin Luther King Jr. | Martin Luther King"
+    },
+    {
+      "id": "person_train_0267",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Fidel Castro"
+    },
+    {
+      "id": "person_train_0272",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Natalie Portman"
+    },
+    {
+      "id": "person_train_0275",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Brigitte Bardot"
+    },
+    {
+      "id": "person_train_0276",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Simone Biles"
+    },
+    {
+      "id": "person_train_0278",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Heidi Klum"
+    },
+    {
+      "id": "person_train_0293",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Whitney Houston"
+    },
+    {
+      "id": "person_train_0297",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Malala Yousafzai"
+    },
+    {
+      "id": "person_train_0299",
+      "category": "person",
+      "split": "train",
+      "hidden_entity": "Florence Nightingale"
+    }
+  ]
+}

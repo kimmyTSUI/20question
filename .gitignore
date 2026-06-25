@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+results/
+preanalysis/
+data/*
+!data/small_celebs.json
